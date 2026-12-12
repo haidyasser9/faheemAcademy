@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>فهيم – جروبات الواتساب</title>
-<meta name="claude:search" content="صفحة هوية فهيم (ياخذك أبعد) تعرض جروبات واتساب للصفوف من الخامس إلى التاسع مقسمة حسب المادة: دراسات، رياضيات، عربي، إنجليزي، علوم، فيزياء، أحياء، كيمياء. خلفية خضراء وشعار برتقالي، وأزرار انضمام وفلتر بالمادة.">
+<meta name="claude:search" content="صفحة هوية فهيم (ياخذك أبعد) تعرض جروبات واتساب للصفوف من الخامس إلى الحادي عشر مقسمة حسب المادة: دراسات، رياضيات، عربي، إنجليزي، علوم، فيزياء، أحياء، كيمياء. خلفية خضراء وشعار برتقالي، وأزرار انضمام وفلتر بالمادة.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap">
 <style>
 :root{--bg:#8cc74f;--or:#ff6a00;--dk:#4a1e00;--cream:#fffaf0;--wa:#25d366;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -58,20 +58,33 @@ const LINKS={
 "التاسع|اللغة الإنجليزية":W+"ESQl0SSfA13DYgADXUXDdd",
 "التاسع|الفيزياء":W+"FeVYb9jhvUX8xxO4EvzNnI",
 "التاسع|الأحياء":W+"LbXzpZJLMxxIg4aVSND63v",
-"التاسع|الكيمياء":W+"LEIAfFqfWG59uPGVsjVgX3"
+"التاسع|الكيمياء":W+"LEIAfFqfWG59uPGVsjVgX3",
+"العاشر|اللغة العربية":W+"KKNPLiO0xRm1x9okJWWHrf",
+"العاشر|اللغة الإنجليزية":W+"Dcip5vb7uyZLuLUyszzLXs",
+"العاشر|الرياضيات":W+"LVGEP5hMFWR09dSWFD2biM",
+"العاشر|الكيمياء":W+"IgHvv7MlD39371PrJwhZrX",
+"العاشر|الأحياء":W+"Ki4BvugA08qBLyawJbZ9BC",
+"الحادي عشر|الكيمياء":W+"I7sZlA7lwy0EL8DwlfmQJp",
+"الحادي عشر|اللغة العربية":W+"Cxfb2ZQ1ckS5LjbKfyFhbU",
+"الحادي عشر|علوم بيئة":W+"EkFFvgpdhsf90h6HMsS0nd",
+"الحادي عشر|الفيزياء":W+"D6uGzm2J80JC2pe13YHX8Q",
+"الحادي عشر|متقدم":W+"DWeNYd2Ta2V9Er2eaO4ns5",
+"الحادي عشر|اللغة الإنجليزية":W+"LAJs1mKzjG01QaAsl6uZJ0"
 };
 const G={"الخامس":["الدراسات","الرياضيات","اللغة العربية","اللغة الإنجليزية","العلوم"],
 "السادس":["اللغة الإنجليزية","اللغة العربية","الرياضيات","العلوم"],
 "السابع":["العلوم","الدراسات","اللغة الإنجليزية","الرياضيات","اللغة العربية"],
 "الثامن":["العلوم","الرياضيات","الدراسات","اللغة الإنجليزية","اللغة العربية"],
-"التاسع":["اللغة العربية","الدراسات","الرياضيات","اللغة الإنجليزية","الفيزياء","الأحياء","الكيمياء"]};
-const ORDER=["الرياضيات","اللغة العربية","اللغة الإنجليزية","العلوم","الدراسات","الفيزياء","الأحياء","الكيمياء"];
+"التاسع":["اللغة العربية","الدراسات","الرياضيات","اللغة الإنجليزية","الفيزياء","الأحياء","الكيمياء"],
+"العاشر":["اللغة العربية","اللغة الإنجليزية","الرياضيات","الكيمياء","الأحياء"],
+"الحادي عشر":["الكيمياء","اللغة العربية","علوم بيئة","الفيزياء","متقدم","اللغة الإنجليزية"]};
+const ORDER=["الرياضيات","اللغة العربية","اللغة الإنجليزية","العلوم","الدراسات","الفيزياء","الأحياء","الكيمياء","علوم بيئة","متقدم"];
 const by={};for(const g in G)G[g].forEach(s=>(by[s]=by[s]||[]).push(g));
 const chips=document.getElementById("chips"),main=document.getElementById("main");let cur="الكل";
 function render(){
 chips.innerHTML=["الكل",...ORDER].map(s=>`<button class="chip${s===cur?" on":""}" data-s="${s}">${s}</button>`).join("");
 main.innerHTML=ORDER.filter(s=>cur==="الكل"||s===cur).map(s=>`<section><h2>${s}<span>${by[s].length}</span></h2><div class="grid">`+by[s].map(g=>{const l=LINKS[g+"|"+s];
-return `<div class="card"><div><b>الصف ${g}</b><small>مادة ${s}</small></div><a class="btn" href="${l||"#"}" target="_blank" rel="noopener">انضم</a></div>`}).join("")+`</div></section>`).join("");
+return `<div class="card"><div><b>الصف ${g}</b><small>${s==="متقدم"?"المسار المتقدم":"مادة "+s}</small></div><a class="btn" href="${l||"#"}" target="_blank" rel="noopener">انضم</a></div>`}).join("")+`</div></section>`).join("");
 chips.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{cur=b.dataset.s;render()});}
 render();
 </script></body></html>
